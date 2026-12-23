@@ -2,7 +2,7 @@
 
 One dark theme for the whole app: the 3D brain viewer, the chat panel, and everything else. **Linear is the base.** Vercel and Observable contribute only the specific ideas listed under "Secondary references" — never their color schemes. There are no light surfaces anywhere in this app.
 
-*Sources: linear.app (base), vercel.com (layout and type weight only), observablehq.com (serif for long-form text only). Full analyses are in `linear.app.md`, `vercel.com.md`, `observablehq.com.md`.*
+*Sources: linear.app (base), vercel.com (layout and type weight only), observablehq.com (serif for long-form text only).*
 
 ### Base: Linear
 

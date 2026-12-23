@@ -46,6 +46,22 @@ This separation is the core design principle of the whole project: **the LLM int
 
 ---
 
+## Repository layout
+
+- **`/`** — FastAPI backend, data loaders and evaluation script
+- **`frontend/`** — React + Three.js app
+
+## Run the frontend locally
+
+```bash
+cd frontend
+cp .env.example .env    # VITE_API_URL points to the backend, default http://127.0.0.1:8000
+npm install
+npm run dev             # http://localhost:5173
+```
+
+---
+
 ## Evaluation
 
 The pipeline was tested against 21 hand-written scenarios spanning six categories: strong/well-covered concepts, multi-concept complexity, ambiguous input, non-psychological input, vocabulary-matching edge cases, and near-miss/meta-question phrasing.

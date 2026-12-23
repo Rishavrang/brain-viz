@@ -5,7 +5,7 @@ React + Three.js frontend for BrainViz, a tool that turns everyday scenarios int
 **Live demo:** https://brain-viz-frontend.vercel.app/
 **Demo Video** https://youtu.be/IImucbr5_Lw
 
-This is the frontend half of the project. For the full project description, architecture, evaluation results, and limitations, see the main repo: **[Rishavrang/brain-viz](https://github.com/Rishavrang/brain-viz)**.
+For the full project description, architecture, evaluation results and limitations, see the [main README](../README.md).
 
 ## Stack
 
