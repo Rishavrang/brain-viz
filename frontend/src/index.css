@@ -1,0 +1,119 @@
+:root {
+  /* Surfaces */
+  --bg: #08090a;
+  --surface: #0f1011;
+  --raised: #161718;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-soft: rgba(255, 255, 255, 0.05);
+
+  /* Text ramp: lightness carries hierarchy */
+  --text-1: #f7f8f8;
+  --text-2: #e2e4e7;
+  --text-3: #d0d6e0;
+  --text-4: #8a8f98;
+  --text-5: #62666d; /* disabled / decorative only; fails 4.5:1 on --surface */
+
+  /* Evidence strength ramp (the only chroma in the app; data, not decoration) */
+  --ev-weak: #5f6fa0;
+  --ev-mid: #e9a24b;
+  --ev-strong: #ff5b3a;
+
+  --sans: 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur: 0.16s;
+  /* Scene-scale moves only (landing entrance and exit); UI state changes stay on --ease/--dur. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-float: 0 2px 32px rgba(0, 0, 0, 0.25);
+
+  --panel-w: 400px;
+  --gutter: 16px;
+
+  font: 400 15px/24px var(--sans);
+  color: var(--text-3);
+  background: var(--bg);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--text-1);
+}
+
+:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
