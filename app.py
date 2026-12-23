@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from anthropic import Anthropic
+from sqlalchemy.exc import SQLAlchemyError
 from database import SessionLocal, engine, Base
 from models import User, Conversation, Message
 from neuro_models import Studies, Coordinate, Concept, Study_concept, RateLimit
@@ -53,6 +54,18 @@ class ConversationRequest(BaseModel):
 @app.get("/hello")
 def say_hello():
     return {"message" : "Hello from backend"}
+
+@app.get("/health")
+def health():
+    """Light database read, called on a schedule so the free-tier database stays active."""
+    db = SessionLocal()
+    try:
+        db.query(Concept.id).first()
+        return {"status": "ok"}
+    except SQLAlchemyError:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+    finally:
+        db.close()
 
 @app.get("/conversation_starter")
 def conv_start():
