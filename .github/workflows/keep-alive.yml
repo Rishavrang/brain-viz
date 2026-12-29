@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Ping /health
         env:
@@ -20,7 +20,15 @@ jobs:
             echo "Set the BACKEND_URL repository variable first."
             exit 1
           fi
-          # Long timeout and retries: the backend can take about a minute to wake up.
-          curl --fail --silent --show-error --max-time 120 \
-            --retry 4 --retry-delay 20 --retry-all-errors \
-            "${BACKEND_URL%/}/health"
+          # The backend can take about a minute to wake up, and its host sometimes
+          # answers 429 (too many requests) for a while. Wait longer after each try
+          # (about 17 minutes in total) and only fail if none of them work.
+          for delay in 20 60 120 240 300 300 0; do
+            if curl --fail --silent --show-error --max-time 120 "${BACKEND_URL%/}/health"; then
+              exit 0
+            fi
+            echo "No luck, waiting ${delay}s"
+            sleep "$delay"
+          done
+          echo "::error::/health did not answer after 7 tries"
+          exit 1
